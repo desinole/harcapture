@@ -585,7 +585,7 @@ async function downloadHar(har, filename) {
   } catch (err) {
     // Fall back to a data URL if the offscreen/blob path is unavailable.
     console.warn("HAR Capture: blob download failed, using data URL", err);
-    const url = "data:application/json;charset=utf-8," + encodeURIComponent(json);
+    const url = "data:application/octet-stream;charset=utf-8," + encodeURIComponent(json);
     await downloadUrl(url, filename);
   }
 }

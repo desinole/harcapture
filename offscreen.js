@@ -5,7 +5,7 @@ chrome.runtime.onMessage.addListener((msg, _sender, sendResponse) => {
 
   if (msg.type === "make-blob-url") {
     try {
-      const blob = new Blob([msg.json], { type: "application/json" });
+      const blob = new Blob([msg.json], { type: "application/octet-stream" });
       const url = URL.createObjectURL(blob);
       sendResponse({ url });
     } catch (err) {
