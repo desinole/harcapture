@@ -1,7 +1,7 @@
 # HAR Capture (Microsoft Edge extension)
 
 A Manifest V3 browser extension for Microsoft Edge that records all network
-traffic for the **current window** and saves it as a `.har` file to your default
+traffic for the **active tab** and saves it as a `.har` file to your default
 downloads folder. You start and stop the capture from the toolbar popup.
 
 ## How it works
@@ -11,8 +11,8 @@ The extension uses the `chrome.debugger` API (the Chrome DevTools Protocol
 DevTools uses, so it captures full request/response data **without needing
 DevTools open**.
 
-- On **Start**, it connects to every tab in the currently focused window and to
-  any new tab opened in that window during the session.
+- On **Start**, it connects to the active tab of the currently focused window.
+  The capture keeps running across page navigations within that same tab.
 - Every request/response (status, headers, cookies, query string, post data,
   timings, and response body up to 10 MB) is collected.
 - On **Stop**, the data is written as a HAR 1.2 file named
@@ -42,14 +42,14 @@ or any HAR viewer.
 
 ## Notes & limitations
 
-- Only one debugger client may attach to a tab at a time. Tabs that already have
-  **DevTools open**, plus internal pages (`edge://`, `chrome://`,
-  extension/store pages), cannot be captured. The popup reports how many tabs
-  were skipped.
+- Only one debugger client may attach to a tab at a time. If the active tab
+  already has **DevTools open**, or it is an internal page (`edge://`,
+  `chrome://`, extension/store pages), it cannot be captured; the popup reports
+  this.
 - Response bodies larger than 10 MB are omitted from the HAR to keep the file
   manageable (see `MAX_BODY_SIZE` in `background.js`).
-- Captures are scoped to a single window. Open a second window to capture it
-  separately.
+- Captures are scoped to the tab that was active when you pressed Start.
+  Switching to a different tab afterwards does not change what is recorded.
 
 ## Project layout
 

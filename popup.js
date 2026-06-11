@@ -27,8 +27,7 @@ function render() {
 
   if (state.capturing) {
     dot.classList.add("live");
-    statusEl.textContent =
-      `Capturing • ${state.attachedTabs ?? 0} tab(s)`;
+    statusEl.textContent = `Capturing active tab`;
     toggleBtn.textContent = "Stop & save .har";
     toggleBtn.className = "stop";
     if (state.startedDateTime && startMs == null) {
@@ -43,8 +42,9 @@ function render() {
     }
     if (state.failedTabs && state.failedTabs.length) {
       warnEl.textContent =
-        `${state.failedTabs.length} tab(s) could not be captured ` +
-        `(e.g. browser pages or tabs with DevTools open).`;
+        state.failedTabs[0].error ||
+        `The active tab could not be captured ` +
+          `(e.g. a browser page or a tab with DevTools open).`;
     } else {
       warnEl.textContent = "";
     }

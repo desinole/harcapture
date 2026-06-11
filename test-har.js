@@ -35,7 +35,7 @@ global.chrome = {
     },
   },
   tabs: {
-    query: async () => [{ id: 10, url: "https://example.com", title: "Example" }],
+    query: async () => [{ id: 10, url: "https://example.com", title: "Example", active: true }],
     get: async (id) => ({ id, url: "https://example.com", title: "Example", windowId: 1 }),
     onCreated: { addListener: () => {} },
     onUpdated: { addListener: () => {} },

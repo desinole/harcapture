@@ -518,11 +518,17 @@ async function startCapture() {
   session = newSession(win.id);
   await persist(true);
 
-  const tabs = await chrome.tabs.query({ windowId: win.id });
-  for (const tab of tabs) {
-    if (isCapturableUrl(tab.url)) {
-      await ensureAttached(tab.id, tab);
-    }
+  const [activeTab] = await chrome.tabs.query({ active: true, windowId: win.id });
+  if (activeTab && isCapturableUrl(activeTab.url)) {
+    await ensureAttached(activeTab.id, activeTab);
+  } else if (activeTab) {
+    session.tabs[String(activeTab.id)] = {
+      url: activeTab.url,
+      title: activeTab.title,
+      status: "failed",
+      error: "Active tab is not a capturable page (e.g. an internal browser page).",
+    };
+    await persist(true);
   }
 
   chrome.alarms.create(KEEPALIVE_ALARM, { periodInMinutes: 0.4 });
@@ -669,24 +675,6 @@ chrome.runtime.onMessage.addListener((msg, _sender, sendResponse) => {
     }
   })();
   return true; // keep the message channel open for the async response
-});
-
-chrome.tabs.onCreated.addListener((tab) => {
-  if (session && session.capturing && tab.windowId === session.windowId) {
-    ensureAttached(tab.id, tab);
-  }
-});
-
-chrome.tabs.onUpdated.addListener((tabId, _changeInfo, tab) => {
-  if (
-    session &&
-    session.capturing &&
-    tab.windowId === session.windowId &&
-    isCapturableUrl(tab.url) &&
-    !(String(tabId) in session.tabs)
-  ) {
-    ensureAttached(tabId, tab);
-  }
 });
 
 chrome.debugger.onDetach.addListener((source, reason) => {
