@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>HAR Capture</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        --accent: #0f6cbd;
+        --danger: #d13438;
+        --bg: #ffffff;
+        --fg: #1b1b1b;
+        --muted: #6b6b6b;
+        --border: #e1e1e1;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #1f1f1f;
+          --fg: #f3f3f3;
+          --muted: #a0a0a0;
+          --border: #3a3a3a;
+        }
+      }
+      * { box-sizing: border-box; }
+      body {
+        width: 300px;
+        margin: 0;
+        padding: 16px;
+        font-family: "Segoe UI", system-ui, sans-serif;
+        background: var(--bg);
+        color: var(--fg);
+      }
+      h1 {
+        font-size: 15px;
+        margin: 0 0 12px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: var(--muted);
+      }
+      .dot.live {
+        background: var(--danger);
+        animation: pulse 1.2s infinite;
+      }
+      @keyframes pulse {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0.35; }
+      }
+      .status {
+        font-size: 13px;
+        color: var(--muted);
+        margin-bottom: 12px;
+      }
+      .stats {
+        display: flex;
+        gap: 8px;
+        margin-bottom: 14px;
+      }
+      .stat {
+        flex: 1;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 8px;
+        text-align: center;
+      }
+      .stat .num {
+        font-size: 20px;
+        font-weight: 600;
+      }
+      .stat .label {
+        font-size: 11px;
+        color: var(--muted);
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+      }
+      button {
+        width: 100%;
+        padding: 10px;
+        font-size: 14px;
+        font-weight: 600;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        color: #fff;
+      }
+      button:disabled { opacity: 0.5; cursor: default; }
+      .start { background: var(--accent); }
+      .stop { background: var(--danger); }
+      .note {
+        font-size: 11px;
+        color: var(--muted);
+        margin-top: 12px;
+        line-height: 1.4;
+      }
+      .warn {
+        font-size: 11px;
+        color: var(--danger);
+        margin-top: 8px;
+        line-height: 1.4;
+      }
+    </style>
+  </head>
+  <body>
+    <h1><span id="dot" class="dot"></span> HAR Capture</h1>
+    <div id="status" class="status">Idle</div>
+    <div class="stats">
+      <div class="stat">
+        <div id="count" class="num">0</div>
+        <div class="label">Requests</div>
+      </div>
+      <div class="stat">
+        <div id="elapsed" class="num">0:00</div>
+        <div class="label">Elapsed</div>
+      </div>
+    </div>
+    <button id="toggle" class="start">Start capture</button>
+    <div id="warn" class="warn"></div>
+    <div class="note">
+      Captures every tab in the current window. When stopped, a
+      <code>.har</code> file is saved to your downloads folder.
+    </div>
+    <script src="popup.js"></script>
+  </body>
+</html>
